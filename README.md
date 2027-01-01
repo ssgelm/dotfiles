@@ -28,6 +28,8 @@ Locking depends on `hyprlock` and `swayidle`, with `swaylock` as a fallback.  Un
 
 Screenshots depend on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
 
+The Tailscale tray icon can only change settings after `sudo tailscale set --operator=$USER`.
+
 The font is Adwaita Sans (`fonts-adwaita-sans`).
 
 waybar

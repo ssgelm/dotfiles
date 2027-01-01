@@ -149,6 +149,7 @@ exec_always $config_dir/idle.sh
 exec xrdb ~/.Xresources
 # Autostart apps
 exec dex -a
+exec tailscale systray --theme dark:nobg
 
 # On screen display for the keys below. If it isn't running, they still work without it.
 exec swayosd-server
