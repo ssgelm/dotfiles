@@ -69,7 +69,7 @@ def main(mode):
         w = load()
         now = w["weather"][0]
         wind = w["wind"]
-        clock = lambda t: time.strftime("%H:%M", time.localtime(t))
+        clock = lambda t: time.strftime("%-I:%M %p", time.localtime(t))
         icon = ICONS.get(now["icon"]) or ICONS.get(now["icon"][:2], "")
         details = [
             now["description"],
