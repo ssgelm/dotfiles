@@ -31,6 +31,8 @@ bindsym $mod+Shift+q kill
 # Launcher: $mod+p for apps, $mod+d for apps and every command in $PATH
 bindsym $mod+p exec fuzzel
 bindsym $mod+d exec fuzzel --list-executables-in-path
+# Emoji picker
+bindsym $mod+period exec $config_dir/emoji.sh
 
 # change focus
 bindsym $mod+j focus left
