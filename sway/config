@@ -33,6 +33,9 @@ bindsym $mod+p exec fuzzel
 bindsym $mod+d exec fuzzel --list-executables-in-path
 # Emoji picker
 bindsym $mod+period exec $config_dir/emoji.sh
+# Clipboard history
+bindsym $mod+Shift+v exec $config_dir/clipboard.sh pick
+exec_always $config_dir/clipboard.sh watch
 
 # change focus
 bindsym $mod+j focus left
@@ -146,6 +149,9 @@ exec waybar
 # Lock with $mod+Shift+x, or automatically when idle or before sleeping, see idle.sh
 bindsym $mod+shift+x exec $config_dir/lock.sh
 exec_always $config_dir/idle.sh
+
+# Notify when the battery is low
+exec_always $config_dir/battery-alert.sh
 
 # Settings for X11 apps
 exec xrdb ~/.Xresources

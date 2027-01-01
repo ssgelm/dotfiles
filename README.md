@@ -3,6 +3,11 @@ dotfiles
 
 A few of my dotfiles.  Vim dotfiles can be found in https://github.com/ssgelm/vim_dotfiles
 
+Setup
+-----
+
+Run `./install.sh` on Debian to link the sway desktop configs below, install what they need and set up keyd.  It asks before using `sudo` and never replaces existing files in your home directory.
+
 Xresources
 ----------
 
@@ -27,6 +32,8 @@ The gestures depend on:
 Locking depends on `hyprlock` and `swayidle`, with `swaylock` as a fallback.  Unlocking with a fingerprint needs `fprintd` and an enrolled finger (`fprintd-enroll`).
 
 Screenshots depend on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
+
+The clipboard history on `$mod+Shift+v` depends on `cliphist`.  It is kept in memory and leaves out passwords from apps that mark them as such.  Run `sway/clipboard.sh wipe` to clear it.
 
 The emoji picker on `$mod+.` depends on `rofimoji`, `fuzzel`, `wl-clipboard`, `ydotool` and `fonts-noto-color-emoji`.
 
