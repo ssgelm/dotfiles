@@ -179,7 +179,19 @@ bindsym $mod+r mode "resize"
 # use "pkill -USR2 waybar" to reload its config.
 exec waybar
 
-bindsym $mod+shift+x exec swaylock -i ~/.config/i3/debian.png
+# Lock with $mod+Shift+x, after 10 minutes idle, and before sleeping. The screen turns
+# off after 10 seconds without input while locked, and back on with any input.
+set $lock swaylock -f -i ~/.config/i3/debian.png
+set $screen_off swaymsg "output * power off"
+set $screen_on swaymsg "output * power on"
+bindsym $mod+shift+x exec $lock
+exec swayidle -w \
+    timeout 10 'pgrep -x swaylock && $screen_off' resume '$screen_on' \
+    timeout 600 '$lock' \
+    timeout 610 '$screen_off' resume '$screen_on' \
+    before-sleep '$lock' \
+    after-resume '$screen_on' \
+    lock '$lock'
 
 # Set wallpaper
 exec --no-startup-id swaybg -i ~/Dropbox/Apps/Desktoppr/05-13-0436.jpg

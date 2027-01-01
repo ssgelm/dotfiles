@@ -5,6 +5,8 @@
     "spacing": 0,
     "modules-left": ["sway/workspaces", "sway/mode"],
     "modules-right": [
+        "privacy",
+        "systemd-failed-units",
         "mpris",
         "pulseaudio",
         "group/stats",
@@ -34,6 +36,16 @@
             "class<org.remmina.Remmina>": "",
             "class<libreoffice.*>": ""
         }
+    },
+
+    // Shown only while an app uses the microphone, screen sharing or location
+    "privacy": {"icon-size": 18, "icon-spacing": 8},
+
+    // Shown only when a systemd unit has failed, listed in the tooltip
+    "systemd-failed-units": {
+        "format": " {nr_failed}",
+        "tooltip-format": "{nr_failed} failed:\n{failed_units_list}",
+        "tooltip-unit-format": "{name} ({scope})"
     },
 
     "mpris": {

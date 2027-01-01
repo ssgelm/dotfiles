@@ -24,6 +24,8 @@ The gestures depend on:
 * `jq`
 * `python3`, and read access to `/dev/input` for the four finger click (also the `input` group)
 
+Locking depends on `swaylock` and `swayidle`.  The lock screen image is `~/.config/i3/debian.png`, which isn't in this repo.
+
 waybar
 ------
 

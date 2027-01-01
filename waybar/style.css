@@ -30,7 +30,7 @@ window#waybar {
     background: #900000;
 }
 
-#mode, #mpris, #pulseaudio, #cpu, #load, #temperature, #memory, #disk, #user,
+#mode, #privacy, #systemd-failed-units, #mpris, #pulseaudio, #cpu, #load, #temperature, #memory, #disk, #user,
 #network, #battery, #custom-gmail, #custom-weather, #custom-weather-details,
 #clock, #tray {
     padding: 2px 8px;
@@ -45,6 +45,8 @@ window#waybar {
 
 #mpris { color: #ff7700; }
 
+#privacy,
+#systemd-failed-units,
 #pulseaudio.muted,
 #network.disconnected,
 #custom-gmail.error,
