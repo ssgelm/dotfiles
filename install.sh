@@ -10,7 +10,8 @@ packages=(
     ydotool keyd jq python3 brightnessctl wireplumber
     grim slurp wl-clipboard cliphist rofimoji libsecret-tools fprintd
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk
-    fonts-adwaita-sans fonts-font-awesome fonts-noto-color-emoji gnome-icon-theme
+    fonts-adwaita-sans fonts-font-awesome fonts-noto-color-emoji
+    papirus-icon-theme
 )
 
 link() {  # link <path in repo> <path in home>

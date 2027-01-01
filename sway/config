@@ -15,9 +15,26 @@ set $config_dir $(dirname $(readlink -f ~/.config/sway/config))
 exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 
-# Font for window titles and the exit prompt
-set $font Adwaita Sans
-font pango:$font 12
+# Title bars
+font pango:Adwaita Sans 11
+title_align center
+titlebar_padding 12 5
+titlebar_border_thickness 0
+
+# Thin borders and small gaps, and neither when a window is alone on a workspace. Use
+# "pixel" instead of "normal" to hide the title bars.
+default_border normal 2
+default_floating_border normal 2
+smart_borders on
+gaps inner 4
+smart_gaps on
+
+# Colors match waybar, dunst and fuzzel
+# class                 border  background text    indicator child_border
+client.focused          #285577 #285577    #ffffff #4a90c2   #4a90c2
+client.focused_inactive #333333 #333333    #dddddd #333333   #333333
+client.unfocused        #222222 #222222    #888888 #222222   #222222
+client.urgent           #c03030 #c03030    #ffffff #c03030   #c03030
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -111,8 +128,8 @@ bindsym $mod+Shift+0 move container to workspace $ws10
 
 # reload the configuration file
 bindsym $mod+Shift+c reload
-# exit sway (logs you out)
-bindsym $mod+Shift+e exec "swaynag -t warning -f '$font 12' -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your session.' -B 'Yes, exit sway' 'swaymsg exit'"
+# lock, sleep, log out, restart or shut down
+bindsym $mod+Shift+e exec $config_dir/power.sh
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -152,6 +169,9 @@ exec_always $config_dir/idle.sh
 
 # Notify when the battery is low
 exec_always $config_dir/battery-alert.sh
+
+# App icons
+exec_always gsettings set org.gnome.desktop.interface icon-theme Papirus
 
 # Settings for X11 apps
 exec xrdb ~/.Xresources

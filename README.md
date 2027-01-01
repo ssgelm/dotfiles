@@ -39,7 +39,7 @@ The emoji picker on `$mod+.` depends on `rofimoji`, `fuzzel`, `wl-clipboard`, `y
 
 The Tailscale tray icon can only change settings after `sudo tailscale set --operator=$USER`.
 
-The font is Adwaita Sans (`fonts-adwaita-sans`).
+The font is Adwaita Sans (`fonts-adwaita-sans`), and the icons are `papirus-icon-theme`.
 
 waybar
 ------
@@ -54,12 +54,12 @@ Status bar for sway.  Symlink `~/.config/waybar` to the `waybar` directory in th
 dunst
 -----
 
-Notification theme that matches sway and waybar.  Symlink `~/.config/dunst/dunstrc` to `dunst/dunstrc` in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
+Notification theme that matches sway and waybar.  Symlink `~/.config/dunst/dunstrc` to `dunst/dunstrc` in this repo.  Uses the Adwaita Sans font and `papirus-icon-theme`.
 
 fuzzel
 ------
 
-App launcher for sway, on `$mod+p` (apps) and `$mod+d` (apps and commands).  Symlink `~/.config/fuzzel` to the `fuzzel` directory in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
+App launcher for sway, on `$mod+p` (apps) and `$mod+d` (apps and commands).  Symlink `~/.config/fuzzel` to the `fuzzel` directory in this repo.  Uses the Adwaita Sans font and `papirus-icon-theme`.
 
 swayosd
 -------

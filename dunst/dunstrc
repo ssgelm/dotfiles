@@ -28,8 +28,7 @@
 
     # Icons
     enable_recursive_icon_lookup = true
-    # gnome first, since current Adwaita has no full color status icons
-    icon_theme = gnome, hicolor, Adwaita
+    icon_theme = Papirus-Dark, hicolor
     icon_position = left
     min_icon_size = 32
     max_icon_size = 48
