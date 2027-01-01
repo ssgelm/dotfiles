@@ -33,6 +33,8 @@ Locking depends on `hyprlock` and `swayidle`, with `swaylock` as a fallback.  Un
 
 Screenshots depend on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
 
+`$mod+/` shows a cheatsheet of the shortcuts, using `python3-gi`.  To change it, edit `sway/cheatsheet.html` and render it with the command at the top of that file.
+
 The clipboard history on `$mod+Shift+v` depends on `cliphist`.  It is kept in memory and leaves out passwords from apps that mark them as such.  Run `sway/clipboard.sh wipe` to clear it.
 
 The emoji picker on `$mod+.` depends on `rofimoji`, `fuzzel`, `wl-clipboard`, `ydotool` and `fonts-noto-color-emoji`.

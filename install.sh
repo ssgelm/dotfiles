@@ -7,7 +7,7 @@ repo=$(dirname "$(readlink -f "$0")")
 packages=(
     sway swaybg swayidle swaylock hyprlock swayosd waybar fuzzel dunst ghostty tmux
     xwayland x11-xserver-utils dex i3-wm policykit-1-gnome network-manager-applet
-    ydotool keyd jq python3 brightnessctl wireplumber
+    ydotool keyd jq python3 python3-gi gir1.2-gtk-3.0 brightnessctl wireplumber
     grim slurp wl-clipboard cliphist rofimoji libsecret-tools fprintd
     xdg-desktop-portal-wlr xdg-desktop-portal-gtk
     fonts-adwaita-sans fonts-font-awesome fonts-noto-color-emoji

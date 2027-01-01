@@ -59,6 +59,9 @@ bindsym $mod+Shift+q kill
 # Launcher: $mod+p for apps, $mod+d for apps and every command in $PATH
 bindsym $mod+p exec fuzzel
 bindsym $mod+d exec fuzzel --list-executables-in-path
+# Cheatsheet of the shortcuts, closed with Escape or the same shortcut
+bindsym $mod+slash exec $config_dir/cheatsheet.py
+for_window [app_id="^sway-cheatsheet$"] floating enable, border pixel 1
 # Emoji picker
 bindsym $mod+period exec $config_dir/emoji.sh
 # Clipboard history
