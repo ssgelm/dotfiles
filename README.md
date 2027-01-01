@@ -13,6 +13,16 @@ i3
 
 The i3 config is for the i3 window manager
 
+sway
+----
+
+The sway config is for the sway window manager.  It expects this repo to be cloned to `~/sg/dotfiles`, since the touchpad gestures run `~/sg/dotfiles/sway/swipe.sh`.
+
+The gestures depend on:
+
+* `ydotool`, with its user service running (`systemctl --user enable --now ydotool`) and write access to `/dev/uinput` (on Debian, add your user to the `input` group)
+* `jq`
+
 emacs{,.d}
 ----------
 

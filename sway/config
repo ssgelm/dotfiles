@@ -189,7 +189,6 @@ exec --no-startup-id swaybg -i ~/Dropbox/Apps/Desktoppr/05-13-0436.jpg
 exec --no-startup-id xset r rate 400 40
 exec --no-startup-id "killall xcompmgr; exec xcompmgr -Ffn -D 1"
 exec --no-startup-id xinput set-prop 13 307 {0,1}
-exec --no-startup-id libinput-gestures-setup start
 exec --no-startup-id xcape -e Control_L=Escape
 exec --no-startup-id xrdb ~/.Xresources
 exec --no-startup-id dex -a
@@ -198,6 +197,15 @@ bindsym XF86MonBrightnessUp exec brightnessctl s +10
 bindsym XF86MonBrightnessDown exec brightnessctl s 10-
 
 bindsym Ctrl+Shift+space exec 1password --quick-access
+
+# Touchpad gestures (needs the ydotool user service). Numbers are keycodes from
+# linux/input-event-codes.h, :1 is press and :0 is release.
+# Three finger swipe up/down: previous/next tab, or unread channel in Slack
+bindgesture swipe:3:up exec ~/sg/dotfiles/sway/swipe.sh up
+bindgesture swipe:3:down exec ~/sg/dotfiles/sway/swipe.sh down
+# Three finger swipe left/right: back/forward (Alt+Left / Alt+Right)
+bindgesture swipe:3:left exec ydotool key 56:1 105:1 105:0 56:0
+bindgesture swipe:3:right exec ydotool key 56:1 106:1 106:0 56:0
 
 input "type:keyboard" {
     xkb_options ctrl:nocaps
