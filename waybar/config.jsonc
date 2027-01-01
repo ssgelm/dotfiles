@@ -190,7 +190,8 @@
     "clock": {
         "interval": 1,
         "format": "{:%a %b %e  %I:%M:%S %p}",
-        "tooltip-format": "<tt>{calendar}</tt>"
+        "tooltip-format": "<tt>{calendar}</tt>",
+        "calendar": {"format": {"today": "<b><u>{}</u></b>"}}
     },
     "clock#utc": {
         "interval": 1,

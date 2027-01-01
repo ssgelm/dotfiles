@@ -58,3 +58,15 @@ window#waybar {
 #battery.critical:not(.charging) { color: #ffffff; background: #900000; }
 
 #custom-gmail.unread { color: #ffffff; }
+
+/* The desktop theme's tooltips are see-through */
+tooltip {
+    background: #222222;
+    border: 1px solid #285577;
+    border-radius: 8px;
+}
+
+tooltip label {
+    color: #eeeeee;
+    padding: 4px;
+}
