@@ -200,7 +200,7 @@ bindsym Ctrl+Shift+space exec 1password --quick-access
 
 # Touchpad gestures (needs the ydotool user service). Numbers are keycodes from
 # linux/input-event-codes.h, :1 is press and :0 is release.
-# Three finger swipe up/down: previous/next tab, or unread channel in Slack
+# Three finger swipe up/down: previous/next tab, or unread channel in Slack and Discord
 bindgesture swipe:3:up exec ~/sg/dotfiles/sway/swipe.sh up
 bindgesture swipe:3:down exec ~/sg/dotfiles/sway/swipe.sh down
 # Three finger swipe left/right: back/forward (Alt+Left / Alt+Right)
