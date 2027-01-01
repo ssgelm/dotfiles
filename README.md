@@ -16,7 +16,7 @@ The i3 config is for the i3 window manager
 sway
 ----
 
-The sway config is for the sway window manager.  Symlink `~/.config/sway/config` to `sway/config` in this repo: the touchpad gestures follow that symlink to find their scripts, so the repo can be cloned anywhere (as long as the path has no spaces).
+The sway config is for the sway window manager.  Symlink `~/.config/sway/config` to `sway/config` in this repo: the config follows that symlink to find its scripts and lock screen image, so the repo can be cloned anywhere (as long as the path has no spaces).
 
 The gestures depend on:
 
@@ -24,7 +24,9 @@ The gestures depend on:
 * `jq`
 * `python3`, and read access to `/dev/input` for the four finger click (also the `input` group)
 
-Locking depends on `swaylock` and `swayidle`.  The lock screen image is `~/.config/i3/debian.png`, which isn't in this repo.
+Locking depends on `swaylock` and `swayidle`.
+
+The font is Adwaita Sans (`fonts-adwaita-sans`).
 
 waybar
 ------

@@ -13,6 +13,10 @@
 
 set $mod Mod4
 
+# Directory of the real config file, so the files next to it are found wherever this
+# repo is cloned. The shell expands this each time a command runs.
+set $config_dir $(dirname $(readlink -f ~/.config/sway/config))
+
 # Import the session environment into the systemd user manager and D-Bus
 # activation environment. Without this, xdg-desktop-portal and its backends
 # can't see DISPLAY/WAYLAND_DISPLAY/XDG_CURRENT_DESKTOP, fail to start, and
@@ -20,21 +24,9 @@ set $mod Mod4
 exec_always --no-startup-id systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 exec_always --no-startup-id dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 
-# Font for window titles. Will also be used by the bar unless a different font
-# is used in the bar {} block below.
-# font xft:Sauce Code Powerline:style=Bold:size=12:antialias=true:hinting=true
-font pango:Source Code Pro 12
-
-# This font is widely installed, provides lots of unicode glyphs, right-to-left
-# text rendering and scalability on retina/hidpi displays (thanks to pango).
-#font pango:DejaVu Sans Mono 8
-
-# Before i3 v4.8, we used to recommend this one as the default:
-# font -misc-fixed-medium-r-normal--13-120-75-75-C-70-iso10646-1
-# The font above is very space-efficient, that is, it looks good, sharp and
-# clear in small sizes. However, its unicode glyph coverage is limited, the old
-# X core fonts rendering does not support right-to-left and this being a bitmap
-# font, it doesn’t scale on retina/hidpi displays.
+# Font for window titles, the launchers, the exit prompt and the lock screen
+set $font Adwaita Sans
+font pango:$font 12
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
@@ -46,12 +38,12 @@ bindsym $mod+Return exec i3-sensible-terminal
 bindsym $mod+Shift+q kill
 
 # start dmenu (a program launcher)
-bindsym $mod+d exec --no-startup-id dmenu_run
+bindsym $mod+d exec --no-startup-id dmenu_run -fn '$font-12'
 # bindsym $mod+p exec dmenu_run
 # There also is the (new) i3-dmenu-desktop which only displays applications
 # shipping a .desktop file. It is a wrapper around dmenu, so you need that
 # installed.
-bindsym $mod+p exec --no-startup-id j4-dmenu-desktop --dmenu="dmenu -i -fn 'Source Code Pro-12:bold' -p 'Launch: '"
+bindsym $mod+p exec --no-startup-id j4-dmenu-desktop --dmenu="dmenu -i -fn '$font-12:bold' -p 'Launch: '"
 
 # change focus
 bindsym $mod+j focus left
@@ -145,7 +137,7 @@ bindsym $mod+Shift+c reload
 # restart i3 inplace (preserves your layout/session, can be used to upgrade i3)
 bindsym $mod+Shift+r restart
 # exit i3 (logs you out of your X session)
-bindsym $mod+Shift+e exec "swaynag -t warning -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your X session.' -B 'Yes, exit sway' 'swaymsg exit'"
+bindsym $mod+Shift+e exec "swaynag -t warning -f '$font 12' -m 'You pressed the exit shortcut. Do you really want to exit sway? This will end your X session.' -B 'Yes, exit sway' 'swaymsg exit'"
 
 # resize window (you can also use the mouse for that)
 mode "resize" {
@@ -181,7 +173,7 @@ exec waybar
 
 # Lock with $mod+Shift+x, after 10 minutes idle, and before sleeping. The screen turns
 # off after 10 seconds without input while locked, and back on with any input.
-set $lock swaylock -f -i ~/.config/i3/debian.png
+set $lock swaylock -f --font "$font" -i $config_dir/debian.png
 set $screen_off swaymsg "output * power off"
 set $screen_on swaymsg "output * power on"
 bindsym $mod+shift+x exec $lock
@@ -207,21 +199,17 @@ bindsym XF86MonBrightnessDown exec brightnessctl s 10-
 
 bindsym Ctrl+Shift+space exec 1password --quick-access
 
-# Directory of the real config file, so scripts next to it are found wherever this
-# repo is cloned. The shell expands this each time a command runs.
-set $scripts $(dirname $(readlink -f ~/.config/sway/config))
-
 # Touchpad gestures (needs the ydotool user service). Numbers are keycodes from
 # linux/input-event-codes.h, :1 is press and :0 is release.
 # Three finger swipe up/down: previous/next tab, or unread channel in Slack and Discord
-bindgesture swipe:3:up exec $scripts/swipe.sh up
-bindgesture swipe:3:down exec $scripts/swipe.sh down
+bindgesture swipe:3:up exec $config_dir/swipe.sh up
+bindgesture swipe:3:down exec $config_dir/swipe.sh down
 # Three finger swipe left/right: back/forward (Alt+Left / Alt+Right)
 bindgesture swipe:3:left exec ydotool key 56:1 105:1 105:0 56:0
 bindgesture swipe:3:right exec ydotool key 56:1 106:1 106:0 56:0
 # Four finger click in Chrome: close tab (Ctrl+W). The hold also fires when fingers
 # just lift, so the script checks that the touchpad is pressed.
-bindgesture hold:4 exec $scripts/four-finger-click.py google-chrome ydotool key 29:1 17:1 17:0 29:0
+bindgesture hold:4 exec $config_dir/four-finger-click.py google-chrome ydotool key 29:1 17:1 17:0 29:0
 
 input "type:keyboard" {
     xkb_options ctrl:nocaps
