@@ -24,7 +24,9 @@ The gestures depend on:
 * `jq`
 * `python3`, and read access to `/dev/input` for the four finger click (also the `input` group)
 
-Locking depends on `swaylock` and `swayidle`, and screenshots on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
+Locking depends on `hyprlock` and `swayidle`, with `swaylock` as a fallback.  Unlocking with a fingerprint needs `fprintd` and an enrolled finger (`fprintd-enroll`).
+
+Screenshots depend on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
 
 The font is Adwaita Sans (`fonts-adwaita-sans`).
 

@@ -15,7 +15,7 @@ set $config_dir $(dirname $(readlink -f ~/.config/sway/config))
 exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 
-# Font for window titles, the exit prompt and the lock screen
+# Font for window titles and the exit prompt
 set $font Adwaita Sans
 font pango:$font 12
 
@@ -141,19 +141,9 @@ bindsym $mod+r mode "resize"
 # use "pkill -USR2 waybar" to reload its config.
 exec waybar
 
-# Lock with $mod+Shift+x, after 10 minutes idle, and before sleeping. The screen turns
-# off after 10 seconds without input while locked, and back on with any input.
-set $lock swaylock -f --font "$font" -i $config_dir/debian.png
-set $screen_off swaymsg "output * power off"
-set $screen_on swaymsg "output * power on"
-bindsym $mod+shift+x exec $lock
-exec swayidle -w \
-    timeout 10 'pgrep -x swaylock && $screen_off' resume '$screen_on' \
-    timeout 600 '$lock' \
-    timeout 610 '$screen_off' resume '$screen_on' \
-    before-sleep '$lock' \
-    after-resume '$screen_on' \
-    lock '$lock'
+# Lock with $mod+Shift+x, or automatically when idle or before sleeping, see idle.sh
+bindsym $mod+shift+x exec $config_dir/lock.sh
+exec_always $config_dir/idle.sh
 
 # Settings for X11 apps
 exec xrdb ~/.Xresources
