@@ -43,6 +43,11 @@ dunst
 
 Notification theme that matches sway and waybar.  Symlink `~/.config/dunst/dunstrc` to `dunst/dunstrc` in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
 
+fuzzel
+------
+
+App launcher for sway, on `$mod+p` (apps) and `$mod+d` (apps and commands).  Symlink `~/.config/fuzzel` to the `fuzzel` directory in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
+
 emacs{,.d}
 ----------
 
