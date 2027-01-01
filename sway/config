@@ -15,26 +15,37 @@ set $config_dir $(dirname $(readlink -f ~/.config/sway/config))
 exec_always systemctl --user import-environment DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 exec_always dbus-update-activation-environment --systemd DISPLAY WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE SWAYSOCK
 
-# Title bars
-font pango:Adwaita Sans 11
-title_align center
-titlebar_padding 12 5
-titlebar_border_thickness 0
-
-# Thin borders and small gaps, and neither when a window is alone on a workspace. Use
-# "pixel" instead of "normal" to hide the title bars.
-default_border normal 2
-default_floating_border normal 2
+# Thin borders and small gaps, and neither when a window is alone on a workspace
+default_border pixel 2
+default_floating_border pixel 2
 smart_borders on
 gaps inner 4
 smart_gaps on
 
+# Title bars, which only tabbed and stacked windows have
+font pango:Adwaita Sans 10
+title_align center
+titlebar_padding 12 4
+titlebar_border_thickness 0
+
 # Colors match waybar, dunst and fuzzel
 # class                 border  background text    indicator child_border
-client.focused          #285577 #285577    #ffffff #4a90c2   #4a90c2
-client.focused_inactive #333333 #333333    #dddddd #333333   #333333
-client.unfocused        #222222 #222222    #888888 #222222   #222222
+client.focused          #333333 #333333    #ffffff #4a90c2   #4a90c2
+client.focused_inactive #222222 #222222    #bbbbbb #333333   #333333
+client.unfocused        #121212 #121212    #777777 #222222   #222222
 client.urgent           #c03030 #c03030    #ffffff #c03030   #c03030
+
+# App icons in the titles, the same as on the waybar workspaces. Later lines win.
+for_window [app_id="^(.*)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
+for_window [app_id="^(com.mitchellh.ghostty|foot|Alacritty)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
+for_window [app_id="^(google-chrome.*)$"] title_format "<span font_family='Font Awesome 7 Brands'></span>   %title"
+for_window [app_id="^(firefox.*)$"] title_format "<span font_family='Font Awesome 7 Brands'></span>   %title"
+for_window [app_id="^(slack)$"] title_format "<span font_family='Font Awesome 7 Brands'></span>   %title"
+for_window [app_id="^(discord)$"] title_format "<span font_family='Font Awesome 7 Brands'></span>   %title"
+for_window [app_id="^(com.onepassword.OnePassword)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
+for_window [app_id="^(org.gnome.Nautilus)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
+for_window [app_id="^(org.remmina.Remmina)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
+for_window [app_id="^(libreoffice.*)$"] title_format "<span font_family='Font Awesome 7 Free Solid'></span>   %title"
 
 # Use Mouse+$mod to drag floating windows to their wanted position
 floating_modifier $mod
