@@ -198,17 +198,21 @@ bindsym XF86MonBrightnessDown exec brightnessctl s 10-
 
 bindsym Ctrl+Shift+space exec 1password --quick-access
 
+# Directory of the real config file, so scripts next to it are found wherever this
+# repo is cloned. The shell expands this each time a command runs.
+set $scripts $(dirname $(readlink -f ~/.config/sway/config))
+
 # Touchpad gestures (needs the ydotool user service). Numbers are keycodes from
 # linux/input-event-codes.h, :1 is press and :0 is release.
 # Three finger swipe up/down: previous/next tab, or unread channel in Slack and Discord
-bindgesture swipe:3:up exec ~/sg/dotfiles/sway/swipe.sh up
-bindgesture swipe:3:down exec ~/sg/dotfiles/sway/swipe.sh down
+bindgesture swipe:3:up exec $scripts/swipe.sh up
+bindgesture swipe:3:down exec $scripts/swipe.sh down
 # Three finger swipe left/right: back/forward (Alt+Left / Alt+Right)
 bindgesture swipe:3:left exec ydotool key 56:1 105:1 105:0 56:0
 bindgesture swipe:3:right exec ydotool key 56:1 106:1 106:0 56:0
 # Four finger click in Chrome: close tab (Ctrl+W). The hold also fires when fingers
 # just lift, so the script checks that the touchpad is pressed.
-bindgesture hold:4 exec ~/sg/dotfiles/sway/four-finger-click.py google-chrome ydotool key 29:1 17:1 17:0 29:0
+bindgesture hold:4 exec $scripts/four-finger-click.py google-chrome ydotool key 29:1 17:1 17:0 29:0
 
 input "type:keyboard" {
     xkb_options ctrl:nocaps

@@ -16,7 +16,7 @@ The i3 config is for the i3 window manager
 sway
 ----
 
-The sway config is for the sway window manager.  It expects this repo to be cloned to `~/sg/dotfiles`, since the touchpad gestures run scripts from `~/sg/dotfiles/sway`.
+The sway config is for the sway window manager.  Symlink `~/.config/sway/config` to `sway/config` in this repo: the touchpad gestures follow that symlink to find their scripts, so the repo can be cloned anywhere (as long as the path has no spaces).
 
 The gestures depend on:
 
