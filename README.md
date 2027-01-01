@@ -30,7 +30,7 @@ waybar
 Status bar for sway.  Symlink `~/.config/waybar` to the `waybar` directory in this repo.  Click the CPU, wifi, weather or clock items to expand them.
 
 * Depends on `waybar`, `libsecret-tools`, `fonts-font-awesome`, `wireplumber` and the Adwaita Sans font (`fonts-adwaita-sans`, or `fonts-inter` as a fallback)
-* Weather needs `OWM_API_KEY=...` (an OpenWeatherMap key) in `~/.config/barista/keys`
+* Weather needs an OpenWeatherMap API key in the keyring: `secret-tool store --label="Waybar OpenWeatherMap" service waybar-openweathermap`
 * Gmail needs an app password in the keyring, see the top of `waybar/gmail.py`
 * The CPU temperature sensor path in `waybar/config.jsonc` is specific to my laptop
 

@@ -3,19 +3,21 @@
 
 Usage: weather.py summary|details
 
-Reads OWM_API_KEY from ~/.config/barista/keys.
+The API key is kept in the login keyring. To set it up, get one at
+https://home.openweathermap.org/api_keys, then run this and paste it:
+
+    secret-tool store --label="Waybar OpenWeatherMap" service waybar-openweathermap
 """
 import fcntl
 import json
 import os
-import re
+import subprocess
 import sys
 import time
 import urllib.parse
 import urllib.request
 from pathlib import Path
 
-KEYS = Path.home() / ".config/barista/keys"
 CACHE = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "waybar-weather.json"
 MAX_AGE = 9 * 60  # a bit under waybar's interval, so each refresh fetches once
 DIRECTIONS = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
@@ -37,10 +39,11 @@ def get(url):
 
 
 def api_key():
-    match = re.search(r"^\s*(?:export\s+)?OWM_API_KEY=[\"']?(\w+)", KEYS.read_text(), re.M)
-    if not match:
-        raise LookupError("OWM_API_KEY is not set")
-    return match[1]
+    key = subprocess.run(["secret-tool", "lookup", "service", "waybar-openweathermap"],
+                         stdout=subprocess.PIPE, text=True, timeout=10).stdout.strip()
+    if not key:
+        raise LookupError
+    return key
 
 
 def load():
@@ -79,6 +82,11 @@ def main(mode):
                    "tooltip": "\n".join([w["name"], f"Feels like {w['main']['feels_like']:.0f}°F"])}
         else:
             out = {"text": "  ".join(details)}
+    except LookupError as e:
+        # Also covers a missing field in a response
+        reason = "API key not set up, see weather.py" if type(e) is LookupError else "unexpected response"
+        out = {"text": "\uf071" if mode == "summary" else "weather unavailable",
+               "tooltip": f"Weather: {reason}", "class": "error"}
     except Exception as e:
         # Only the type: HTTP errors could include the URL, which has the key in it
         out = {"text": "\uf071" if mode == "summary" else "weather unavailable",
