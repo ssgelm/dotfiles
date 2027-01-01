@@ -1,0 +1,6 @@
+# keyd replaces the laptop keyboard with a virtual one. Mark that as built in, so the
+# touchpad is still ignored while typing.
+[keyd virtual keyboard]
+MatchUdevType=keyboard
+MatchName=keyd*keyboard
+AttrKeyboardIntegration=internal

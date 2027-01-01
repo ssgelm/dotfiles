@@ -1,0 +1,43 @@
+/* Colors and font match waybar, sway, dunst and fuzzel */
+window#osd {
+    background: alpha(#222222, 0.95);
+    border: 1px solid #285577;
+    border-radius: 999px;
+}
+
+window#osd #container {
+    margin: 14px 20px;
+}
+
+window#osd image,
+window#osd label {
+    color: #eeeeee;
+    font-family: "Adwaita Sans", "Inter";
+    font-size: 15px;
+    font-feature-settings: "tnum";
+}
+
+window#osd image:disabled,
+window#osd progressbar:disabled {
+    opacity: 0.4;
+}
+
+window#osd progressbar,
+window#osd trough,
+window#osd progress {
+    min-height: 6px;
+    border: none;
+    border-radius: 999px;
+}
+
+window#osd progressbar {
+    background: transparent;
+}
+
+window#osd trough {
+    background: #444444;
+}
+
+window#osd progress {
+    background: #4a90c2;
+}

@@ -1,0 +1,6 @@
+[server]
+# Distance from the top, where 1.0 is the bottom edge
+top_margin = 0.85
+max_volume = 100
+min_brightness = 1
+show_percentage = true

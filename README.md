@@ -24,7 +24,7 @@ The gestures depend on:
 * `jq`
 * `python3`, and read access to `/dev/input` for the four finger click (also the `input` group)
 
-Locking depends on `swaylock` and `swayidle`.
+Locking depends on `swaylock` and `swayidle`, and screenshots on `grim`, `slurp` and `wl-clipboard`.  The brightness and volume keys use `swayosd`, falling back to `brightnessctl` and `wireplumber`.
 
 The font is Adwaita Sans (`fonts-adwaita-sans`).
 
@@ -47,6 +47,24 @@ fuzzel
 ------
 
 App launcher for sway, on `$mod+p` (apps) and `$mod+d` (apps and commands).  Symlink `~/.config/fuzzel` to the `fuzzel` directory in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
+
+swayosd
+-------
+
+On screen display for the brightness and volume keys.  Symlink `~/.config/swayosd` to the `swayosd` directory in this repo.
+
+keyd
+----
+
+Makes Caps Lock and left Ctrl send Escape when tapped.  This is a system service, so the files are copied instead of linked:
+
+    sudo apt install keyd
+    sudo install -Dm644 keyd/default.conf /etc/keyd/default.conf
+    sudo install -Dm644 keyd/local-overrides.quirks /etc/libinput/local-overrides.quirks
+    sudo systemctl enable --now keyd
+    sudo systemctl restart keyd
+
+Log out and back in for the second file to apply.  If the keyboard ever stops responding, press Backspace, Escape and Enter together to stop keyd.
 
 emacs{,.d}
 ----------
