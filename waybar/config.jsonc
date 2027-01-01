@@ -31,7 +31,7 @@
             "class<firefox.*>": "",
             "class<[Ss]lack>": "",
             "class<[Dd]iscord>": "",
-            "class<1[Pp]assword>": "",
+            "class<(com.onepassword.OnePassword|1[Pp]assword)>": "",
             "class<org.gnome.Nautilus>": "",
             "class<org.remmina.Remmina>": "",
             "class<libreoffice.*>": ""
