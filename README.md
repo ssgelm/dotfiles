@@ -38,6 +38,11 @@ Status bar for sway.  Symlink `~/.config/waybar` to the `waybar` directory in th
 * Gmail needs an app password in the keyring, see the top of `waybar/gmail.py`
 * The CPU temperature sensor path in `waybar/config.jsonc` is specific to my laptop
 
+dunst
+-----
+
+Notification theme that matches sway and waybar.  Symlink `~/.config/dunst/dunstrc` to `dunst/dunstrc` in this repo.  Uses the Adwaita Sans font and `gnome-icon-theme`.
+
 emacs{,.d}
 ----------
 

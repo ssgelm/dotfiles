@@ -1,0 +1,74 @@
+# Colors and font match waybar and sway. See dunst(5) for all settings.
+[global]
+    # Placement: top right of the screen with the mouse
+    follow = mouse
+    origin = top-right
+    offset = (16, 16)
+    width = (280, 380)
+    height = (0, 220)
+    notification_limit = 5
+    gap_size = 8
+
+    # Look
+    font = Adwaita Sans 11
+    format = "<b>%s</b>\n%b"
+    markup = full
+    line_height = 2
+    corner_radius = 10
+    frame_width = 1
+    separator_height = 0
+    padding = 14
+    horizontal_padding = 16
+    text_icon_padding = 14
+    alignment = left
+    vertical_alignment = center
+    ellipsize = end
+    show_age_threshold = 60
+    show_indicators = no
+
+    # Icons
+    enable_recursive_icon_lookup = true
+    # gnome first, since current Adwaita has no full color status icons
+    icon_theme = gnome, hicolor, Adwaita
+    icon_position = left
+    min_icon_size = 32
+    max_icon_size = 48
+    icon_corner_radius = 6
+
+    # Progress bar, for notifications that have one
+    progress_bar_height = 6
+    progress_bar_frame_width = 0
+    progress_bar_corner_radius = 3
+    progress_bar_max_width = 348
+
+    # Behavior
+    sort = yes
+    stack_duplicates = true
+    idle_threshold = 120
+    history_length = 20
+    browser = /usr/bin/xdg-open
+    # Left click opens, right click dismisses, middle click dismisses all
+    mouse_left_click = do_action, close_current
+    mouse_right_click = close_current
+    mouse_middle_click = close_all
+
+[urgency_low]
+    background = "#222222"
+    foreground = "#aaaaaa"
+    frame_color = "#333333"
+    highlight = "#888888"
+    timeout = 5
+
+[urgency_normal]
+    background = "#222222"
+    foreground = "#eeeeee"
+    frame_color = "#285577"
+    highlight = "#4a90c2"
+    timeout = 10
+
+[urgency_critical]
+    background = "#2b1a1a"
+    foreground = "#ffffff"
+    frame_color = "#c03030"
+    highlight = "#e05050"
+    timeout = 0
