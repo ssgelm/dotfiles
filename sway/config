@@ -187,6 +187,9 @@ bindgesture swipe:3:down exec $config_dir/swipe.sh down
 # Three finger swipe left/right: back/forward (Alt+Left / Alt+Right)
 bindgesture swipe:3:left exec ydotool key 56:1 105:1 105:0 56:0
 bindgesture swipe:3:right exec ydotool key 56:1 106:1 106:0 56:0
+# Four finger swipe left/right: previous/next workspace
+bindgesture swipe:4:left workspace prev
+bindgesture swipe:4:right workspace next
 # Four finger click in Chrome: close tab (Ctrl+W). The hold also fires when fingers
 # just lift, so the script checks that the touchpad is pressed.
 bindgesture hold:4 exec $config_dir/four-finger-click.py google-chrome ydotool key 29:1 17:1 17:0 29:0
