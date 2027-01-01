@@ -78,7 +78,8 @@
     },
     "load": {
         "interval": 5,
-        "format": "{load1} {load5} {load15}"
+        "format": "{load1}",
+        "tooltip-format": "Load: {load1} {load5} {load15}"
     },
     "temperature": {
         // k10temp, the CPU sensor on this laptop
@@ -89,12 +90,13 @@
     },
     "memory#swap": {
         "interval": 5,
-        "format": " {swapUsed:0.1f}G",
+        "format": " {swapUsed:0.0f}G",
         "tooltip-format": "Swap: {swapUsed:0.1f}G of {swapTotal:0.1f}G"
     },
     "disk": {
         "paths": ["/"],
-        "format": " {free}",
+        "format": " {free:Gi}G",
+        "tooltip-format": "{free} free of {total} ({percentage_used}% used)",
         "states": {"warning": 90, "critical": 95}
     },
     "user": {
@@ -187,7 +189,7 @@
     },
     "clock": {
         "interval": 1,
-        "format": "{:%a %b %e  %H:%M:%S}",
+        "format": "{:%a %b %e  %I:%M:%S %p}",
         "tooltip-format": "<tt>{calendar}</tt>"
     },
     "clock#utc": {
