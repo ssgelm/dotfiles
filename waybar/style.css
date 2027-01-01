@@ -1,0 +1,58 @@
+* {
+    font-family: "Adwaita Sans", "Inter", "Font Awesome 7 Free", "Font Awesome 6 Free", "Font Awesome 5 Free",
+        "Font Awesome 7 Brands", "Font Awesome 6 Brands", "Font Awesome 5 Brands";
+    font-size: 16px;
+    font-feature-settings: "tnum"; /* equal width digits, so the clock stays still */
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: #000000;
+    color: #dddddd;
+}
+
+#workspaces button {
+    padding: 2px 8px;
+    color: #888888;
+    background: #222222;
+}
+
+#workspaces button.focused {
+    color: #ffffff;
+    background: #285577;
+}
+
+#workspaces button.urgent,
+#mode {
+    color: #ffffff;
+    background: #900000;
+}
+
+#mode, #mpris, #pulseaudio, #cpu, #load, #temperature, #memory, #disk, #user,
+#network, #battery, #custom-gmail, #custom-weather, #custom-weather-details,
+#clock, #tray {
+    padding: 2px 8px;
+}
+
+/* Expanded tab contents */
+.drawer-child {
+    font-size: 14px;
+    color: #aaaaaa;
+    background: #222222;
+}
+
+#mpris { color: #ff7700; }
+
+#pulseaudio.muted,
+#network.disconnected,
+#custom-gmail.error,
+#custom-weather.error,
+#cpu.warning, #memory.warning, #disk.warning,
+#battery.warning:not(.charging) { color: #e5c07b; }
+
+#cpu.critical, #memory.critical, #disk.critical, #temperature.critical,
+#battery.critical:not(.charging) { color: #ffffff; background: #900000; }
+
+#custom-gmail.unread { color: #ffffff; }

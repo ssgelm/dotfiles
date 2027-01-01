@@ -174,13 +174,10 @@ mode "resize" {
 
 bindsym $mod+r mode "resize"
 
-# Start i3bar to display a workspace bar (plus the system information i3status
-# finds out, if available)
-bar {
-        font pango:Source Code Pro 12
-        #status_command i3status
-        status_command exec ~/sg/barista/sgbar
-}
+# Status bar. Started before the autostart apps (dex, below) because it hosts the tray
+# they register with. Not exec_always, so reloading sway leaves it and the tray alone;
+# use "pkill -USR2 waybar" to reload its config.
+exec waybar
 
 bindsym $mod+shift+x exec swaylock -i ~/.config/i3/debian.png
 

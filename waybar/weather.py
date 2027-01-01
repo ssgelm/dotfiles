@@ -1,0 +1,89 @@
+#!/usr/bin/python3 -I
+"""Weather for waybar, from OpenWeatherMap at the location of the current IP.
+
+Usage: weather.py summary|details
+
+Reads OWM_API_KEY from ~/.config/barista/keys.
+"""
+import fcntl
+import json
+import os
+import re
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+KEYS = Path.home() / ".config/barista/keys"
+CACHE = Path(os.environ.get("XDG_RUNTIME_DIR", "/tmp")) / "waybar-weather.json"
+MAX_AGE = 9 * 60  # a bit under waybar's interval, so each refresh fetches once
+DIRECTIONS = "N NNE NE ENE E ESE SE SSE S SSW SW WSW W WNW NW NNW".split()
+ICONS = {  # OpenWeatherMap icon code -> Font Awesome
+    "01d": "\uf185", "01n": "\uf186",  # clear
+    "02d": "\uf6c4", "02n": "\uf6c3",  # few clouds
+    "03": "\uf0c2", "04": "\uf0c2",    # cloudy
+    "09": "\uf73d", "10": "\uf740",    # showers, rain
+    "11": "\uf0e7",                    # thunderstorm
+    "13": "\uf2dc",                    # snow
+    "50": "\uf75f",                    # mist
+}
+
+
+def get(url):
+    request = urllib.request.Request(url, headers={"User-Agent": "waybar-weather"})
+    with urllib.request.urlopen(request, timeout=10) as response:
+        return json.load(response)
+
+
+def api_key():
+    match = re.search(r"^\s*(?:export\s+)?OWM_API_KEY=[\"']?(\w+)", KEYS.read_text(), re.M)
+    if not match:
+        raise LookupError("OWM_API_KEY is not set")
+    return match[1]
+
+
+def load():
+    # Lock so that the two modules share one request
+    with open(CACHE, "a+") as f:
+        fcntl.flock(f, fcntl.LOCK_EX)
+        f.seek(0)
+        cached = f.read()
+        if cached and time.time() - os.fstat(f.fileno()).st_mtime < MAX_AGE:
+            return json.loads(cached)
+        here = get("https://freegeoip.app/json/")
+        weather = get("https://api.openweathermap.org/data/2.5/weather?" + urllib.parse.urlencode({
+            "lat": here["latitude"], "lon": here["longitude"],
+            "units": "imperial", "appid": api_key(),
+        }))
+        f.truncate(0)
+        f.write(json.dumps(weather))
+        return weather
+
+
+def main(mode):
+    try:
+        w = load()
+        now = w["weather"][0]
+        wind = w["wind"]
+        clock = lambda t: time.strftime("%H:%M", time.localtime(t))
+        icon = ICONS.get(now["icon"]) or ICONS.get(now["icon"][:2], "")
+        details = [
+            now["description"],
+            f"\uf72e {wind['speed']:.0f}mph {DIRECTIONS[round(wind.get('deg', 0) / 22.5) % 16]}",
+            f"\uf043 {w['main']['humidity']}%",
+            f"\uf185 {clock(w['sys']['sunrise'])} \uf186 {clock(w['sys']['sunset'])}",
+        ]
+        if mode == "summary":
+            out = {"text": f"{icon} {w['main']['temp']:.0f}°F",
+                   "tooltip": "\n".join([w["name"], f"Feels like {w['main']['feels_like']:.0f}°F"])}
+        else:
+            out = {"text": "  ".join(details)}
+    except Exception as e:
+        # Only the type: HTTP errors could include the URL, which has the key in it
+        out = {"text": "\uf071" if mode == "summary" else "weather unavailable",
+               "tooltip": f"Weather unavailable ({type(e).__name__})", "class": "error"}
+    print(json.dumps(out))
+
+
+main(sys.argv[1])

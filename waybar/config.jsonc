@@ -1,0 +1,189 @@
+// Click the CPU, wifi, weather or clock items to expand them, like tabs.
+{
+    "layer": "top",
+    "position": "bottom",
+    "spacing": 0,
+    "modules-left": ["sway/workspaces", "sway/mode"],
+    "modules-right": [
+        "mpris",
+        "pulseaudio",
+        "group/stats",
+        "memory",
+        "group/wifi",
+        "battery",
+        "custom/gmail",
+        "group/weather",
+        "group/clock",
+        "tray"
+    ],
+
+    // Workspace number plus an icon for each window on it. Names are the app_id from
+    // swaymsg -t get_tree (class for Xwayland apps).
+    "sway/workspaces": {
+        "format": "{value} {windows}",
+        "format-window-separator": " ",
+        "window-rewrite-default": "",
+        "window-rewrite": {
+            "class<(com.mitchellh.ghostty|foot|Alacritty|URxvt)>": "",
+            "class<google-chrome.*>": "",
+            "class<firefox.*>": "",
+            "class<[Ss]lack>": "",
+            "class<[Dd]iscord>": "",
+            "class<1[Pp]assword>": "",
+            "class<org.gnome.Nautilus>": "",
+            "class<org.remmina.Remmina>": "",
+            "class<libreoffice.*>": ""
+        }
+    },
+
+    "mpris": {
+        "interval": 1,
+        "format": "{status_icon} {dynamic}",
+        "status-icons": {"playing": "", "paused": ""},
+        "dynamic-order": ["title", "artist"],
+        "title-len": 25,
+        "artist-len": 15,
+        "tooltip-format": "{title}\n{artist}\n{album}\n{position} / {length}"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": " MUT",
+        "format-icons": ["", "", ""],
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"
+    },
+
+    // Stats tab: CPU usage, then load, temperature, swap, disk and uptime
+    "group/stats": {
+        "orientation": "inherit",
+        "drawer": {"click-to-reveal": true, "transition-left-to-right": true},
+        "modules": ["cpu", "load", "temperature", "memory#swap", "disk", "user"]
+    },
+    "cpu": {
+        "interval": 2,
+        "format": " {usage}%",
+        "states": {"warning": 70, "critical": 90}
+    },
+    "load": {
+        "interval": 5,
+        "format": "{load1} {load5} {load15}"
+    },
+    "temperature": {
+        // k10temp, the CPU sensor on this laptop
+        "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
+        "input-filename": "temp1_input",
+        "critical-threshold": 90,
+        "format": " {temperatureC}°C"
+    },
+    "memory#swap": {
+        "interval": 5,
+        "format": " {swapUsed:0.1f}G",
+        "tooltip-format": "Swap: {swapUsed:0.1f}G of {swapTotal:0.1f}G"
+    },
+    "disk": {
+        "paths": ["/"],
+        "format": " {free}",
+        "states": {"warning": 90, "critical": 95}
+    },
+    "user": {
+        "format": " {work_d}d{work_H}h",
+        "interval": 60,
+        "icon": false
+    },
+
+    "memory": {
+        "interval": 5,
+        "format": " {percentage}%",
+        "tooltip-format": "{used:0.1f}G used, {avail:0.1f}G available",
+        "states": {"warning": 80, "critical": 90}
+    },
+
+    // Wifi tab: network name, then speeds, IP and frequency (access point in the tooltip)
+    "group/wifi": {
+        "orientation": "inherit",
+        "drawer": {"click-to-reveal": true, "transition-left-to-right": true},
+        "modules": ["network", "network#speed", "network#details"]
+    },
+    "network": {
+        "interval": 5,
+        "format-wifi": " {essid}",
+        "format-ethernet": " {ifname}",
+        "format-disconnected": " off",
+        "tooltip-format-wifi": "{essid} ({signalStrength}%)\n{ipaddr}\n{bssid}",
+        "on-click-right": "nm-connection-editor"
+    },
+    "network#speed": {
+        "interval": 2,
+        "format": " {bandwidthUpBytesCompact}  {bandwidthDownBytesCompact}",
+        "format-disconnected": "",
+        "tooltip": false
+    },
+    "network#details": {
+        "interval": 5,
+        "format-wifi": "{ipaddr} {frequency}G",
+        "format-ethernet": "{ipaddr}",
+        "format-disconnected": "",
+        "tooltip": false
+    },
+
+    "battery": {
+        "interval": 30,
+        "format": "{icon} {capacity}% {time}",
+        "format-charging": " {capacity}% {time}",
+        "format-plugged": " {capacity}%",
+        "format-full": " {capacity}%",
+        "format-time": "({H}:{m})",
+        "format-icons": ["", "", "", "", ""],
+        "tooltip-format": "{timeTo}\n{power:0.1f}W",
+        "states": {"warning": 25, "critical": 15}
+    },
+
+    "custom/gmail": {
+        "exec": "~/.config/waybar/gmail.py",
+        "return-type": "json",
+        "format": " {}",
+        "interval": 120,
+        "signal": 8,
+        "on-click": "xdg-open https://mail.google.com/",
+        // Right click refreshes
+        "on-click-right": "pkill -RTMIN+8 waybar"
+    },
+
+    // Weather tab: temperature, then conditions, wind, humidity and sunrise/sunset
+    "group/weather": {
+        "orientation": "inherit",
+        "drawer": {"click-to-reveal": true, "transition-left-to-right": true},
+        "modules": ["custom/weather", "custom/weather-details"]
+    },
+    "custom/weather": {
+        "exec": "~/.config/waybar/weather.py summary",
+        "return-type": "json",
+        "interval": 600
+    },
+    "custom/weather-details": {
+        "exec": "~/.config/waybar/weather.py details",
+        "return-type": "json",
+        "interval": 600,
+        "tooltip": false
+    },
+
+    // Clock tab: local date and time, then UTC
+    "group/clock": {
+        "orientation": "inherit",
+        "drawer": {"click-to-reveal": true, "transition-left-to-right": true},
+        "modules": ["clock", "clock#utc"]
+    },
+    "clock": {
+        "interval": 1,
+        "format": "{:%a %b %e  %H:%M:%S}",
+        "tooltip-format": "<tt>{calendar}</tt>"
+    },
+    "clock#utc": {
+        "interval": 1,
+        "timezone": "Etc/UTC",
+        "format": "UTC {:%H:%M}",
+        "tooltip-format": "{:%Y-%m-%d %H:%M UTC}"
+    },
+
+    "tray": {"icon-size": 22, "spacing": 10}
+}
